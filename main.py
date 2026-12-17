@@ -15,10 +15,14 @@ RECIPE = (
     "Dilute 1:1 with water."
 )
 
+# The gate the bounty enforces: 1-180 characters, not whitespace-only.
+assert 1 <= len(RECIPE) <= 180 and RECIPE.strip(), "recipe outside the 1-180 char gate"
+
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
         f.write(RECIPE)
 
 
